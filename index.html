@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AfterLife — Digital Estate Planning</title>
+<style>
+  :root {
+    --bg:            #F5F4F0;
+    --surface:       #FFFFFF;
+    --surface2:      #F9F8F5;
+    --border:        #E8E7E2;
+    --border2:       #D5D4CF;
+    --text:          #1A1918;
+    --muted:         #8A8780;
+    --muted2:        #B8B7B2;
+    --accent:        #B5854A;
+    --accent-light:  #FDF6EC;
+    --accent-border: #E8D5B5;
+    --green:         #3D7A56;
+    --green-light:   #EDF5F0;
+    --green-border:  #B5D4C0;
+    --amber:         #B87030;
+    --amber-light:   #FDF3E8;
+    --amber-border:  #E8CEAD;
+    --sans: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --r: 12px;
+    --r-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ─────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245,244,240,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 54px;
+    display: flex; align-items: center;
+    padding: 0 36px;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-size: 17px; font-weight: 600;
+    letter-spacing: -0.3px; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 28px;
+    font-size: 13px; color: var(--muted);
+  }
+
+  .nav-links a { color: inherit; text-decoration: none; }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    border-radius: 20px; padding: 4px 13px;
+    font-size: 12px; font-weight: 500;
+  }
+
+  /* ── HERO ────────────────────────────────── */
+  .hero {
+    max-width: 880px; margin: 0 auto;
+    padding: 90px 36px 72px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted2); margin-bottom: 28px;
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--border2);
+  }
+
+  h1 {
+    font-size: 56px; font-weight: 600;
+    letter-spacing: -2.5px; line-height: 1.05;
+    color: var(--text); margin-bottom: 22px;
+  }
+
+  h1 i { font-style: normal; color: var(--accent); }
+
+  .hero-sub {
+    font-size: 18px; color: var(--muted); font-weight: 400;
+    line-height: 1.65; max-width: 460px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--text); color: #fff;
+    padding: 13px 28px; border-radius: 28px;
+    font-size: 14px; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .btn-primary:hover {
+    background: #2a2927; transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(26,25,24,0.18);
+  }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent;
+    border: 1px solid var(--border2); color: var(--muted);
+    padding: 12px 24px; border-radius: 28px;
+    font-size: 14px; cursor: pointer;
+    transition: all 0.15s; text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+
+  .hero-note {
+    font-size: 12px; color: var(--muted2); margin-top: 16px;
+  }
+
+  /* ── STAT STRIP ──────────────────────────── */
+  .stat-strip {
+    max-width: 880px; margin: 0 auto 72px;
+    padding: 0 36px;
+  }
+
+  .stat-inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .stat-item {
+    flex: 1; padding: 20px 24px; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 24px; font-weight: 600;
+    letter-spacing: -0.5px; color: var(--text);
+  }
+
+  .stat-label {
+    font-size: 11px; color: var(--muted); margin-top: 3px;
+    letter-spacing: 0.2px;
+  }
+
+  /* ── DEMO ────────────────────────────────── */
+  .demo-section {
+    max-width: 880px; margin: 0 auto 80px;
+    padding: 0 36px;
+  }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted2);
+    text-align: center; margin-bottom: 22px;
+  }
+
+  .demo-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.06),
+      0 4px 24px rgba(180,150,100,0.07);
+  }
+
+  /* Window chrome */
+  .window-bar {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .window-dots { display: flex; gap: 6px; }
+  .window-dots span {
+    width: 11px; height: 11px; border-radius: 50%;
+  }
+  .dot-red    { background: #FFBCB5; }
+  .dot-yellow { background: #FFE1A0; }
+  .dot-green  { background: #B5E0C0; }
+
+  .window-title {
+    flex: 1; text-align: center;
+    font-size: 12px; color: var(--muted); letter-spacing: 0.2px;
+  }
+
+  /* Tabs */
+  .tab-row {
+    display: flex; border-bottom: 1px solid var(--border);
+    background: var(--surface2); padding: 0 24px; gap: 0;
+  }
+
+  .tab {
+    padding: 13px 18px; font-size: 13px; font-weight: 500;
+    color: var(--muted); cursor: pointer; border: none;
+    background: none; position: relative;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.15s; white-space: nowrap;
+    font-family: var(--sans);
+  }
+
+  .tab:hover:not(.active) { color: var(--text); }
+
+  .tab.active { color: var(--text); }
+  .tab.active::after {
+    content: ''; position: absolute;
+    bottom: -1px; left: 0; right: 0; height: 2px;
+    background: var(--accent); border-radius: 2px 2px 0 0;
+  }
+
+  /* Panels */
+  .panel { display: none; padding: 28px 28px 32px; }
+  .panel.active { display: block; }
+
+  /* ────────────────────────────────────────── */
+  /* VAULT PANEL                                */
+  /* ────────────────────────────────────────── */
+  .vault-top {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 20px;
+  }
+
+  .vault-total-lbl {
+    font-size: 11px; letter-spacing: 0.5px;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .vault-total-num {
+    font-size: 32px; font-weight: 600;
+    letter-spacing: -1.5px; transition: filter 0.25s;
+  }
+
+  .vault-total-num.blurred {
+    filter: blur(12px); user-select: none;
+  }
+
+  .reveal-toggle {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--r-sm); padding: 7px 14px;
+    font-size: 12px; color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--sans);
+  }
+  .reveal-toggle:hover { border-color: var(--border2); color: var(--text); }
+
+  .asset-list {
+    border: 1px solid var(--border); border-radius: var(--r);
+    overflow: hidden; margin-bottom: 16px;
+  }
+
+  .asset-row {
+    display: flex; align-items: center;
+    padding: 12px 16px; gap: 12px;
+    background: var(--surface);
+    animation: fadeSlide 0.22s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .asset-row + .asset-row { border-top: 1px solid var(--border); }
+
+  .a-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+
+  .a-info { flex: 1; }
+  .a-name { font-size: 14px; font-weight: 500; }
+  .a-sub  { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .a-val {
+    font-size: 14px; font-weight: 500;
+    transition: filter 0.25s;
+  }
+  .a-val.blurred { filter: blur(8px); user-select: none; }
+
+  .add-row {
+    display: flex; gap: 8px; align-items: center;
+  }
+
+  .add-input {
+    flex: 1; border: 1px solid var(--border);
+    border-radius: var(--r-sm); padding: 9px 13px;
+    font-size: 13px; font-family: var(--sans);
+    background: var(--surface); color: var(--text); outline: none;
+    transition: border-color 0.15s;
+  }
+  .add-input:focus { border-color: var(--accent); }
+  .add-input::placeholder { color: var(--muted2); }
+
+  .add-val-input {
+    width: 130px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm); padding: 9px 13px;
+    font-size: 13px; font-family: var(--sans);
+    background: var(--surface); color: var(--text); outline: none;
+    transition: border-color 0.15s;
+  }
+  .add-val-input:focus { border-color: var(--accent); }
+  .add-val-input::placeholder { color: var(--muted2); }
+
+  .add-submit {
+    background: var(--text); color: white;
+    border: none; border-radius: var(--r-sm);
+    padding: 9px 18px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s;
+    white-space: nowrap; font-family: var(--sans);
+  }
+  .add-submit:hover { background: #2a2927; }
+  .add-submit:active { transform: scale(0.97); }
+
+  /* ────────────────────────────────────────── */
+  /* LETTERS PANEL                              */
+  /* ────────────────────────────────────────── */
+  .letters-top {
+    margin-bottom: 20px; display: flex;
+    flex-direction: column; gap: 8px;
+  }
+
+  .letter-card {
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    animation: fadeSlide 0.22s ease;
+  }
+
+  .letter-seal { font-size: 24px; flex-shrink: 0; }
+
+  .letter-body { flex: 1; }
+  .letter-to   { font-size: 13px; font-weight: 500; }
+  .letter-snip { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .letter-when {
+    font-size: 11px; font-weight: 500; color: var(--accent);
+    background: white; border: 1px solid var(--accent-border);
+    border-radius: 20px; padding: 3px 10px; white-space: nowrap;
+  }
+
+  .compose-box {
+    border: 1px solid var(--border); border-radius: var(--r);
+    overflow: hidden; background: var(--surface2);
+  }
+
+  .compose-field {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+  }
+
+  .field-lbl { font-size: 12px; color: var(--muted); width: 36px; flex-shrink: 0; }
+
+  .field-select {
+    flex: 1; border: none; background: transparent;
+    font-size: 13px; font-family: var(--sans);
+    color: var(--text); outline: none; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+  }
+
+  .compose-body {
+    position: relative;
+  }
+
+  .compose-ta {
+    width: 100%; border: none; background: transparent;
+    padding: 14px; font-size: 13px; font-family: var(--sans);
+    color: var(--text); outline: none; resize: none;
+    min-height: 96px; line-height: 1.65;
+    display: block;
+  }
+  .compose-ta::placeholder { color: var(--muted2); }
+
+  .compose-footer {
+    padding: 10px 14px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .compose-hint { font-size: 11px; color: var(--muted2); }
+
+  .seal-btn {
+    background: var(--accent); color: white;
+    border: none; border-radius: var(--r-sm);
+    padding: 9px 20px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--sans);
+  }
+  .seal-btn:hover { background: #9e7240; }
+  .seal-btn:active { transform: scale(0.97); }
+
+  /* ────────────────────────────────────────── */
+  /* GUARDIANS PANEL                            */
+  /* ────────────────────────────────────────── */
+  .guardian-intro {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.65; margin-bottom: 20px;
+    max-width: 500px;
+  }
+
+  .g-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .g-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .g-card.verified { border-left: 3px solid var(--green); }
+  .g-card.pending  { border-left: 3px solid var(--amber); }
+
+  .g-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; flex-shrink: 0;
+  }
+  .g-card.verified .g-avatar { background: var(--green-light); color: var(--green); }
+  .g-card.pending  .g-avatar { background: var(--amber-light); color: var(--amber); }
+
+  .g-info { flex: 1; }
+  .g-name { font-size: 14px; font-weight: 500; }
+  .g-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .g-right { text-align: right; }
+
+  .g-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .g-card.verified .g-badge { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+  .g-card.pending  .g-badge { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+
+  .g-action {
+    margin-top: 6px; background: transparent;
+    border: 1px solid var(--amber-border); color: var(--amber);
+    border-radius: 6px; padding: 4px 12px; font-size: 11px;
+    cursor: pointer; font-family: var(--sans); transition: all 0.15s;
+  }
+  .g-action:hover { background: var(--amber-light); }
+  .g-action.sent { border-color: var(--green-border); color: var(--green); background: var(--green-light); cursor: default; }
+
+  /* Timeline */
+  .timeline-label {
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted2); margin-bottom: 14px;
+  }
+
+  .steps {
+    display: flex; align-items: flex-start; position: relative;
+  }
+
+  .steps::before {
+    content: ''; position: absolute;
+    top: 14px; left: 14px; right: 14px; height: 1px;
+    background: var(--border);
+  }
+
+  .step {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; gap: 8px; text-align: center; position: relative;
+  }
+
+  .step-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; position: relative; z-index: 1;
+  }
+  .step-dot.done   { background: var(--green-light); border: 1px solid var(--green-border); }
+  .step-dot.active { background: var(--accent-light); border: 1px solid var(--accent-border); }
+  .step-dot.idle   { background: var(--surface); border: 1px solid var(--border); }
+
+  .step-text { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .step-text strong { display: block; color: var(--text); font-weight: 500; font-size: 12px; }
+
+  /* ── HOW IT WORKS ────────────────────────── */
+  .how-section {
+    max-width: 880px; margin: 0 auto 88px;
+    padding: 0 36px;
+  }
+
+  .how-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;
+  }
+
+  .how-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 26px 24px;
+  }
+
+  .how-num {
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    color: var(--muted2); margin-bottom: 14px;
+  }
+
+  .how-icon { font-size: 28px; margin-bottom: 14px; line-height: 1; }
+
+  .how-title {
+    font-size: 15px; font-weight: 600; letter-spacing: -0.2px;
+    margin-bottom: 8px;
+  }
+
+  .how-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* ── FOOTER ──────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--muted2);
+  }
+
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  /* ── TOAST ───────────────────────────────── */
+  #toast {
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--text); color: white;
+    padding: 11px 22px; border-radius: 28px;
+    font-size: 13px; opacity: 0;
+    transition: all 0.28s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none; white-space: nowrap; z-index: 999;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    AfterLife
+  </div>
+  <div class="nav-links">
+    <a href="#demo">Try the demo</a>
+    <a href="#how">How it works</a>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="eyebrow">Digital Estate Planning</div>
+  <h1>For what you<br>leave <i>behind.</i></h1>
+  <p class="hero-sub">
+    AfterLife organizes your assets, personal messages, and access —
+    so the people you love don't have to figure it out.
+  </p>
+  <div class="hero-actions">
+    <a href="#demo" class="btn-primary">Try the demo &darr;</a>
+    <a href="#how"  class="btn-ghost">How it works</a>
+  </div>
+  <p class="hero-note">No account needed · 3 things to try below</p>
+</section>
+
+<!-- ── STAT STRIP ─────────────────────────────────────────────────────── -->
+<div class="stat-strip">
+  <div class="stat-inner">
+    <div class="stat-item">
+      <div class="stat-num">68%</div>
+      <div class="stat-label">of people have no digital estate plan</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$58B</div>
+      <div class="stat-label">in unclaimed digital assets annually</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3 steps</div>
+      <div class="stat-label">to prepare your vault</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── INTERACTIVE DEMO ──────────────────────────────────────────────────── -->
+<section class="demo-section" id="demo">
+  <div class="section-label">Interactive demo</div>
+  <div class="demo-shell">
+
+    <!-- Window chrome -->
+    <div class="window-bar">
+      <div class="window-dots">
+        <span class="dot-red"></span>
+        <span class="dot-yellow"></span>
+        <span class="dot-green"></span>
+      </div>
+      <div class="window-title">afterlife.app — vault dashboard</div>
+      <div style="width:60px"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab('vault', this)">
+        🏦 Your Vault
+      </button>
+      <button class="tab" onclick="switchTab('letters', this)">
+        ✉ Your Letters
+      </button>
+      <button class="tab" onclick="switchTab('guardians', this)">
+        🤝 Your Guardians
+      </button>
+    </div>
+
+    <!-- ── VAULT PANEL ──────────────────────────────────────────────── -->
+    <div class="panel active" id="panel-vault">
+      <div class="vault-top">
+        <div>
+          <div class="vault-total-lbl">Total Estate Value</div>
+          <div class="vault-total-num blurred" id="vault-total">$4,827,340</div>
+        </div>
+        <button class="reveal-toggle" id="reveal-btn" onclick="toggleReveal()">
+          <span id="reveal-icon">👁</span>
+          <span id="reveal-text">Reveal</span>
+        </button>
+      </div>
+
+      <div class="asset-list" id="asset-list">
+        <div class="asset-row">
+          <div class="a-icon">🏦</div>
+          <div class="a-info">
+            <div class="a-name">Fidelity</div>
+            <div class="a-sub">Brokerage · ****4821</div>
+          </div>
+          <div class="a-val blurred" data-val="$1,243,800">$1,243,800</div>
+        </div>
+        <div class="asset-row">
+          <div class="a-icon">🏠</div>
+          <div class="a-info">
+            <div class="a-name">Brooklyn Apartment</div>
+            <div class="a-sub">Real estate · Park Slope deed</div>
+          </div>
+          <div class="a-val blurred" data-val="$2,480,000">$2,480,000</div>
+        </div>
+        <div class="asset-row">
+          <div class="a-icon">📈</div>
+          <div class="a-info">
+            <div class="a-name">Vanguard</div>
+            <div class="a-sub">401(k) · ****0931</div>
+          </div>
+          <div class="a-val blurred" data-val="$892,000">$892,000</div>
+        </div>
+        <div class="asset-row">
+          <div class="a-icon">🏦</div>
+          <div class="a-info">
+            <div class="a-name">Chase</div>
+            <div class="a-sub">Checking · ****2290</div>
+          </div>
+          <div class="a-val blurred" data-val="$84,500">$84,500</div>
+        </div>
+      </div>
+
+      <div class="add-row">
+        <input class="add-input"     id="new-asset-name" placeholder="Asset name  (e.g. Coinbase, Life insurance...)" />
+        <input class="add-val-input" id="new-asset-val"  placeholder="Value" />
+        <button class="add-submit" onclick="addAsset()">+ Add</button>
+      </div>
+    </div>
+
+    <!-- ── LETTERS PANEL ────────────────────────────────────────────── -->
+    <div class="panel" id="panel-letters">
+      <div class="letters-top" id="letter-list">
+        <div class="letter-card">
+          <div class="letter-seal">🪶</div>
+          <div class="letter-body">
+            <div class="letter-to">To Sarah Zhang</div>
+            <div class="letter-snip">"There's so much I never said out loud..."</div>
+          </div>
+          <div class="letter-when">Upon passing</div>
+        </div>
+      </div>
+
+      <div class="compose-box">
+        <div class="compose-field">
+          <span class="field-lbl">To</span>
+          <select class="field-select" id="letter-to">
+            <option>Sarah Zhang (daughter)</option>
+            <option>Ryan Zhang (son)</option>
+            <option>Mom</option>
+            <option>Attorney J. Doe</option>
+          </select>
+        </div>
+        <div class="compose-field">
+          <span class="field-lbl">Send</span>
+          <select class="field-select" id="letter-when">
+            <option>Upon passing</option>
+            <option>On their 25th birthday</option>
+            <option>In 10 years</option>
+            <option>When they have a child</option>
+          </select>
+        </div>
+        <div class="compose-body">
+          <textarea class="compose-ta" id="letter-body"
+            placeholder="Write whatever you'd want them to know..."></textarea>
+        </div>
+        <div class="compose-footer">
+          <span class="compose-hint">End-to-end encrypted · Only unlocked on trigger</span>
+          <button class="seal-btn" onclick="sealLetter()">
+            🪶 Seal letter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GUARDIANS PANEL ──────────────────────────────────────────── -->
+    <div class="panel" id="panel-guardians">
+      <p class="guardian-intro">
+        Guardians are the people who verify what happened and unlock your vault.
+        You need at least two — neither can act alone.
+      </p>
+
+      <div class="g-cards">
+        <div class="g-card verified">
+          <div class="g-avatar">JD</div>
+          <div class="g-info">
+            <div class="g-name">Attorney J. Doe</div>
+            <div class="g-role">Estate attorney · Primary guardian · Holds key fragment A</div>
+          </div>
+          <div class="g-right">
+            <div class="g-badge">✓ Verified</div>
+          </div>
+        </div>
+
+        <div class="g-card pending">
+          <div class="g-avatar">SZ</div>
+          <div class="g-info">
+            <div class="g-name">Sarah Zhang</div>
+            <div class="g-role">Trusted contact · Co-guardian · Holds key fragment B</div>
+          </div>
+          <div class="g-right">
+            <div class="g-badge">⚠ Re-auth needed</div>
+            <div>
+              <button class="g-action" id="reauth-btn" onclick="sendReauth()">
+                Resend invitation →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-label">How the handoff works</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot done">✓</div>
+          <div class="step-text"><strong>You set up</strong>vault &amp; guardians</div>
+        </div>
+        <div class="step">
+          <div class="step-dot done">✓</div>
+          <div class="step-text"><strong>Trigger fires</strong>passing confirmed</div>
+        </div>
+        <div class="step">
+          <div class="step-dot active">⋯</div>
+          <div class="step-text"><strong>Both guardians</strong>verify &amp; consent</div>
+        </div>
+        <div class="step">
+          <div class="step-dot idle">○</div>
+          <div class="step-text"><strong>Vault unlocks</strong>beneficiaries notified</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────────────── -->
+<section class="how-section" id="how">
+  <div class="section-label" style="margin-bottom:22px">How it works</div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">01</div>
+      <div class="how-icon">🏦</div>
+      <div class="how-title">Build your vault</div>
+      <div class="how-desc">
+        Add every asset — accounts, property, crypto, insurance.
+        Assign each one to a beneficiary. Values stay masked until unlocked.
+      </div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">02</div>
+      <div class="how-icon">✉</div>
+      <div class="how-title">Leave your words</div>
+      <div class="how-desc">
+        Write letters, record wishes, attach documents.
+        Each message is encrypted and only opens when the trigger fires.
+      </div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">03</div>
+      <div class="how-icon">🤝</div>
+      <div class="how-title">Appoint guardians</div>
+      <div class="how-desc">
+        Two trusted people split the key. Neither can act alone.
+        When the time comes, they verify together and release the vault.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────── -->
+<footer>
+  <span>AfterLife — a portfolio concept</span>
+  <span>Built with care &nbsp;·&nbsp; <a href="#">View source</a></span>
+</footer>
+
+<!-- ── TOAST ──────────────────────────────────────────────────────────── -->
+<div id="toast"></div>
+
+<script>
+  // ── Tab switching ────────────────────────────────────────────────────
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+
+  // ── Vault reveal ─────────────────────────────────────────────────────
+  let revealed = false;
+
+  function toggleReveal() {
+    revealed = !revealed;
+    document.getElementById('vault-total').classList.toggle('blurred', !revealed);
+    document.querySelectorAll('.a-val').forEach(el => el.classList.toggle('blurred', !revealed));
+    document.getElementById('reveal-text').textContent = revealed ? 'Hide' : 'Reveal';
+    document.getElementById('reveal-icon').textContent = revealed ? '🙈' : '👁';
+  }
+
+  // ── Add asset ────────────────────────────────────────────────────────
+  const ICONS = { bank:'🏦', crypto:'₿', home:'🏠', car:'🚗', insurance:'📋',
+                  stock:'📈', other:'📦' };
+
+  function pickIcon(name) {
+    const n = name.toLowerCase();
+    if (/home|house|real estate|property|apartment|condo/i.test(n)) return '🏠';
+    if (/crypto|bitcoin|btc|eth|coin/i.test(n)) return '🪙';
+    if (/car|vehicle|auto/i.test(n)) return '🚗';
+    if (/insurance|policy/i.test(n)) return '📋';
+    if (/stock|equity|etf|fund|vanguard|fidelity|schwab/i.test(n)) return '📈';
+    return '🏦';
+  }
+
+  function parseDollar(s) {
+    const n = parseFloat(s.replace(/[$,]/g, ''));
+    return isNaN(n) ? null : n;
+  }
+
+  function formatDollar(n) {
+    return '$' + n.toLocaleString('en-US');
+  }
+
+  let total = 4827340;
+
+  function addAsset() {
+    const nameEl = document.getElementById('new-asset-name');
+    const valEl  = document.getElementById('new-asset-val');
+    const name   = nameEl.value.trim();
+    const val    = parseDollar(valEl.value);
+
+    if (!name) { nameEl.focus(); shake(nameEl); return; }
+    if (!val)  { valEl.focus();  shake(valEl);  return; }
+
+    total += val;
+    document.getElementById('vault-total').textContent = formatDollar(total);
+
+    const icon    = pickIcon(name);
+    const display = formatDollar(val);
+
+    const row = document.createElement('div');
+    row.className = 'asset-row';
+    row.innerHTML = `
+      <div class="a-icon">${icon}</div>
+      <div class="a-info">
+        <div class="a-name">${esc(name)}</div>
+        <div class="a-sub">Added just now</div>
+      </div>
+      <div class="a-val${revealed ? '' : ' blurred'}" data-val="${display}">${display}</div>
+    `;
+    document.getElementById('asset-list').appendChild(row);
+
+    nameEl.value = '';
+    valEl.value  = '';
+    nameEl.focus();
+    toast('Asset added to your vault');
+  }
+
+  // ── Seal letter ──────────────────────────────────────────────────────
+  function sealLetter() {
+    const to   = document.getElementById('letter-to').value;
+    const when = document.getElementById('letter-when').value;
+    const body = document.getElementById('letter-body').value.trim();
+    if (!body) { shake(document.querySelector('.compose-ta')); return; }
+
+    const snip = body.length > 48 ? body.slice(0, 48) + '…' : body;
+
+    const card = document.createElement('div');
+    card.className = 'letter-card';
+    card.innerHTML = `
+      <div class="letter-seal">🪶</div>
+      <div class="letter-body">
+        <div class="letter-to">To ${esc(to)}</div>
+        <div class="letter-snip">"${esc(snip)}"</div>
+      </div>
+      <div class="letter-when">${esc(when)}</div>
+    `;
+    document.getElementById('letter-list').appendChild(card);
+    document.getElementById('letter-body').value = '';
+    toast('Letter sealed & encrypted');
+  }
+
+  // ── Re-auth ──────────────────────────────────────────────────────────
+  function sendReauth() {
+    const btn = document.getElementById('reauth-btn');
+    btn.textContent = '✓ Invitation sent';
+    btn.classList.add('sent');
+    btn.disabled = true;
+    toast('Re-auth request sent to Sarah Zhang');
+  }
+
+  // ── Helpers ──────────────────────────────────────────────────────────
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  function shake(el) {
+    el.style.transition = 'transform 0.06s';
+    el.style.transform  = 'translateX(6px)';
+    setTimeout(() => el.style.transform = 'translateX(-6px)', 60);
+    setTimeout(() => el.style.transform = 'translateX(4px)',  120);
+    setTimeout(() => el.style.transform = 'translateX(0)',    180);
+  }
+
+  // Enter key on add-asset inputs
+  ['new-asset-name','new-asset-val'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') addAsset();
+    });
+  });
+</script>
+</body>
+</html>
